@@ -23,6 +23,7 @@ def test_default_config():
     assert config.PAGE_SIZE_MAX == 50
 
     # Make sure all config keys are defined
+    assert config.configuration is not None
     with open(Path(__file__).parent.parent / "api_tabular/config_default.toml", "rb") as f:
         assert config.configuration.keys() == tomllib.load(f).keys()
 
@@ -39,9 +40,11 @@ def test_custom_config_file_override():
 def test_env_override():
     os.environ["PGREST_ENDPOINT"] = "https://example.com"
     os.environ["PAGE_SIZE_MAX"] = "200"
-    os.environ["ALLOW_AGGREGATION"] = "a,b,c"
+    os.environ["ALLOW_AGGREGATION"] = "true"
+    os.environ["ALLOW_AGGREGATION_EXCEPTIONS"] = "a,b,c"
     config = Configurator()
 
     assert config.PGREST_ENDPOINT == "https://example.com"
     assert config.PAGE_SIZE_MAX == 200
-    assert config.ALLOW_AGGREGATION == ["a", "b", "c"]
+    assert config.ALLOW_AGGREGATION
+    assert config.ALLOW_AGGREGATION_EXCEPTIONS == ["a", "b", "c"]

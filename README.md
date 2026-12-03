@@ -14,30 +14,43 @@ The production API is deployed on data.gouv.fr infrastructure at [`https://tabul
 
 ### 📋 Requirements
 
-- **Python** >= 3.11, < 3.14
+- **Python** >= 3.11, < 3.15
 - **[uv](https://docs.astral.sh/uv/)** for dependency management
 - **Docker & Docker Compose**
 
+### Docker Compose profiles
+
+| Profile  | Use when | Services started |
+|----------|----------|------------------|
+| **test** | Run locally with the test database (PostgreSQL + PostgREST + optional Tabular API + Metrics API in Docker) | `postgres-test`, `postgrest-test`, `tabular-api`, `metrics-api` |
+| **hydra** | Use a real Hydra CSV database; PostgREST only in Docker, run the API with uv on the host | `postgrest` |
+
+**Run everything locally in Docker:** `docker compose --profile test up -d` → Tabular API at http://localhost:8005, Metrics API at http://localhost:8006, PostgREST at http://localhost:8080.
+
 ### 🧪 Run with a test database
 
-1. **Start the Infrastructure**
+1. **Start the stack**
 
-   Start the test CSV database and test PostgREST container:
+   With the **test** profile, you can either run the full stack in Docker (recommended for a quick local run) or only the infrastructure and run the API with uv (for development with hot reload).
+
+   **Option A – All in Docker (easiest for running locally):**
    ```shell
    docker compose --profile test up -d
    ```
-   The `--profile test` flag tells Docker Compose to start the PostgREST and PostgreSQL services for the test CSV database. This starts PostgREST on port 8080, connecting to the test CSV database. You can access the raw PostgREST API on http://localhost:8080.
+   This starts the test PostgreSQL, PostgREST, Tabular API (port 8005), and Metrics API (port 8006). You can use the APIs at http://localhost:8005 and http://localhost:8006.
 
-2. **Launch the main API proxy**
-
-   Install dependencies and start the proxy services:
+   **Option B – Only infrastructure in Docker, API with uv (for development):**
+   ```shell
+   docker compose --profile test up -d postgres-test postgrest-test
+   ```
+   PostgREST is available at http://localhost:8080. Then start the API proxy on the host:
    ```shell
    uv sync
-   uv run adev runserver -p8005 api_tabular/tabular/app.py    # Api related to apified CSV files by udata-hydra (dev server)
-   uv run adev runserver -p8006 api_tabular/metrics/app.py    # Api related to udata's metrics (dev server)
+   uv run adev runserver -p8005 api_tabular/tabular/app.py    # Tabular API (dev server)
+   uv run adev runserver -p8006 api_tabular/metrics/app.py   # Metrics API (dev server)
    ```
 
-   **Note:** For production, use gunicorn with aiohttp worker:
+   **Note:** For production (on the host), use gunicorn with aiohttp worker:
    ```shell
    # Tabular API (port 8005)
    uv run gunicorn api_tabular.tabular.app:app_factory \
@@ -54,16 +67,16 @@ The production API is deployed on data.gouv.fr infrastructure at [`https://tabul
      --access-logfile -
    ```
 
-   The main API provides a controlled layer over PostgREST - exposing PostgREST directly would be too permissive, so this adds a security and access control layer.
+   The API provides a controlled layer over PostgREST (security and access control); exposing PostgREST directly would be too permissive.
 
-3. **Test the API**
+2. **Test the API**
 
    Query the API using a `resource_id`. Several test resources are available in the fake database:
 
    - **`aaaaaaaa-1111-bbbb-2222-cccccccccccc`** - Main test resource with 1000 rows
    - **`aaaaaaaa-5555-bbbb-6666-cccccccccccc`** - Resource with database indexes
    - **`dddddddd-7777-eeee-8888-ffffffffffff`** - Resource allowed for aggregation
-   - **`aaaaaaaa-9999-bbbb-1010-cccccccccccc`** - Resource with indexes and aggregation allowed
+   - **`aaaaaaaa-9999-bbbb-1010-cccccccccccc`** - Resource with an index and aggregation allowed
 
 ### 🏭 Run with a real Hydra database
 
@@ -307,7 +320,9 @@ column_name__sort=desc
 ```
 
 #### Aggregation Operators
-> ⚠️ **WARNING**: Aggregation requests are only available for resources that are listed in the `ALLOW_AGGREGATION` list of the config file, which can be seen at the `/api/aggregation-exceptions/` endpoint, and on columns that have an index.
+> ⚠️ **WARNING**: Aggregation requests are disabled by default.
+> You can allow or disallow it for all resources with the `ALLOW_AGGREGATION` config. If `ALLOW_AGGREGATION` is set to `false`, you can specify allow exceptions by listing these in the `ALLOW_AGGREGATION_EXCEPTIONS` list.
+> You can get the current status and exceptions at `/api/aggregation-exceptions/` endpoint.
 
 ```
 # group by values
@@ -335,8 +350,8 @@ column_name__sum
 
 #### Pagination
 ```
-page=1          # Page number (default: 1)
-page_size=20    # Items per page (default: 20, max: 50)
+page=1          # Page number (default: 1, min: 1)
+page_size=20    # Items per page (default: 20, min: 1, max: 50)
 ```
 
 #### Column Selection
@@ -387,6 +402,22 @@ curl http://localhost:8005/api/resources/aaaaaaaa-1111-bbbb-2222-cccccccccccc/da
   }
 }
 ```
+Top level parameters are considered joined with the `AND` operator. It is possible to add nested conditions with the following syntax:
+```
+or=(<column1>__<operator1>.<value1>,<column2>__<operator2>.<value2>,...)
+```
+> **Note**: the conditions within an `OR` have a `.` instead of a `=` between the operator and the value.
+
+> **Note**: the syntax for `isnull` and `isnotnull` is `<column1>__is(not)null` (no value is needed, like outisde of `OR` groups)
+
+This scales as much as needed, but the inner operators should be `or(...)` and `and(...)` (without the `=`), like:
+```
+decompte__less=10&or=(is_true__exact.true,birth__greater.1980,and(score__strictly_less.5,liste__isnotnull,or(...)))
+```
+> **Note**: if the column name and/or the value of the filter contains special characters (including dots), the item should be wrapped within double quotes:
+```
+or=("is true"__exact.true,and(score__strictly_less."0.1","avg.views"__greater."15.5"))
+```
 
 #### Aggregation with Filtering
 With filters and aggregators (filtering is always done **before** aggregation, no matter the order in the parameters):
@@ -419,6 +450,8 @@ i.e. `decompte` and average of `score` for all rows where `birth<="1996"`, group
 ```shell
 curl http://localhost:8005/api/resources/aaaaaaaa-1111-bbbb-2222-cccccccccccc/data/?page=2&page_size=30
 ```
+
+> **Note**: `links.next` is `null` when the current page is the last one, including for aggregation queries (which have no `meta.total`).
 
 #### Column Selection
 ```shell
@@ -463,7 +496,8 @@ Configuration is handled through TOML files and environment variables. The defau
 | `PAGE_SIZE_MAX` | `50` | Maximum allowed page size |
 | `BATCH_SIZE` | `50000` | Batch size for streaming |
 | `DOC_PATH` | `/api/doc` | Swagger documentation path |
-| `ALLOW_AGGREGATION` | `["dddddddd-7777-eeee-8888-ffffffffffff", "aaaaaaaa-9999-bbbb-1010-cccccccccccc"]` | List of resource IDs allowed for aggregation |
+| `ALLOW_AGGREGATION` | `False` | Whether aggregation queries are allowed (`column__groupby`). If False, it can still be explicitly allowed with `ALLOW_AGGREGATION_EXCEPTIONS` |
+| `ALLOW_AGGREGATION_EXCEPTIONS` | `["dddddddd-7777-eeee-8888-ffffffffffff", "aaaaaaaa-9999-bbbb-1010-cccccccccccc"]` | List of resource IDs allowed for aggregation |
 
 ### Environment Variables
 
@@ -522,14 +556,19 @@ Tests are automatically run in CI/CD. See [`.circleci/config.yml`](.circleci/con
 
 ## 🤝 Contributing
 
-### 🧹 Code Linting and Formatting
+### 🧹 Code Linting, Formatting and Type Checking
 
-This project follows PEP 8 style guidelines using [Ruff](https://astral.sh/ruff/) for linting and formatting. **Either running these commands manually or installing the pre-commit hook is required before submitting contributions.**
+This project follows PEP 8 style guidelines using [Ruff](https://astral.sh/ruff/) for linting and formatting, and [ty](https://docs.astral.sh/ty/) for type checking. **Either running these commands manually or installing the pre-commit hook is required before submitting contributions.**
 
 ```shell
 # Lint (including import sorting) and format code
 uv run ruff check --fix && uv run ruff format
+
+# Type check (ty)
+uv run ty check
 ```
+
+By default `ty check` checks the project root; pass paths to check specific files or directories. See the [ty CLI reference](https://docs.astral.sh/ty/reference/cli/) for options.
 
 ### 🔗 Pre-commit Hooks
 
@@ -573,6 +612,15 @@ The script automatically:
 - Identifies breaking changes (commits with `!:` in the subject)
 - Creates a git tag and pushes it to the remote repository
 - Creates a GitHub release with the changelog content
+
+### Publishing to PyPI
+
+`uv publish` uploads the built package. It authenticates with the `UV_PUBLISH_TOKEN` environment variable and sends that value as a PyPI API token, with the username `__token__`. See the [uv environment reference](https://docs.astral.sh/uv/reference/environment/#uv_publish_token).
+
+Set that variable in the environment that runs the publish step:
+
+1. Create an API token on [PyPI](https://pypi.org/manage/account/token/). Limit its scope to this project when you can. The value starts with `pypi-`.
+2. Store it as a secret named `UV_PUBLISH_TOKEN` and expose it to the publish step.
 
 ## 📄 License
 

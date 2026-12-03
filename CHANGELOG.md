@@ -1,5 +1,58 @@
 # Changelog
 
+## 0.4.3 (2026-11-12)
+
+- fix: validate pagination params and reject page_size=0 ([#128](https://github.com/datagouv/api-tabular/pull/128))
+- fix(cors): set CORS headers on every response, errors and streams included ([#132](https://github.com/datagouv/api-tabular/pull/132))
+- fix(deps): bump aiohttp, pytest and transitive deps to fix vulnerabilities ([#130](https://github.com/datagouv/api-tabular/pull/130))
+- fix(docker): leave the dev dependency group out of the image ([#131](https://github.com/datagouv/api-tabular/pull/131))
+- fix(query): accept underscored operators on quoted columns in or()/and() ([#133](https://github.com/datagouv/api-tabular/pull/133))
+
+
+## 0.4.2 (2026-11-05)
+
+- chore(CI): use recommended UV_PUBLISH_TOKEN ([#117](https://github.com/datagouv/api-tabular/pull/117))
+- ci: push Docker images to the new container registry ([#123](https://github.com/datagouv/api-tabular/pull/123))
+- fix(deps): bump urllib3 to 2.8.0 ([#109](https://github.com/datagouv/api-tabular/pull/109))
+- test: mock health check without aioresponses ([#124](https://github.com/datagouv/api-tabular/pull/124))
+
+
+## 0.4.1 (2026-06-18)
+
+- fix: fix aiohttp version to be compatible with python 3.14
+
+
+## 0.4.0 (2026-06-18)
+
+- build: simplify Dockerfile ([#115](https://github.com/datagouv/api-tabular/pull/115))
+- build: use Python 3.14 ([#113](https://github.com/datagouv/api-tabular/pull/113))
+- fix: remove trailing whitespace in changelog ([#116](https://github.com/datagouv/api-tabular/pull/116))
+- fix(ci): fix lint check in ci ([#114](https://github.com/datagouv/api-tabular/pull/114))
+- fix(ci): fix push on docker registry when no git tag ([#112](https://github.com/datagouv/api-tabular/pull/112))
+
+
+## 0.3.2 (2026-06-12)
+
+- **feat!: add general allow aggregation config ([#102](https://github.com/datagouv/api-tabular/pull/102))**
+  This would allow to allow aggregation entirely, or disallow it but keep
+  a list of exceptions.
+  :warning: Renamed existing `ALLOW_AGGREGATION` to
+  `ALLOW_AGGREGATION_EXCEPTIONS`.
+- Allow complex conditions in queries ([#103](https://github.com/datagouv/api-tabular/pull/103))
+- ci: build Docker image and push to registry from applicative's CI ([#98](https://github.com/datagouv/api-tabular/pull/98))
+- ci: simplify CircleCI config ([#97](https://github.com/datagouv/api-tabular/pull/97))
+- docs: improve swaggers ([#92](https://github.com/datagouv/api-tabular/pull/92))
+- docs: minor README cleaning
+- Encapsulate column names for `columns` parameter ([#107](https://github.com/datagouv/api-tabular/pull/107))
+- feat: add ty type checker and fix type errors ([#96](https://github.com/datagouv/api-tabular/pull/96))
+- fix: adapt Sentry initialization to fix performance tracking not working ([#91](https://github.com/datagouv/api-tabular/pull/91))
+- fix(ci): avoid double publishing by running publish job only on push on main, run lint/tests/build on any push ([#99](https://github.com/datagouv/api-tabular/pull/99))
+- fix(lint): fix linting issues ([#110](https://github.com/datagouv/api-tabular/pull/110))
+- fix: static * wildcard CORS headers in all responses ([#100](https://github.com/datagouv/api-tabular/pull/100))
+- fix: support multi lines for breaking change commits ([#111](https://github.com/datagouv/api-tabular/pull/111))
+- Replace `uptime_seconds` with `uptime_since` in health endpoint ([#104](https://github.com/datagouv/api-tabular/pull/104))
+
+
 ## 0.3.1 (2026-01-30)
 
 - docs: clean changelog

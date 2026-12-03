@@ -4,7 +4,19 @@ version: 2.1
 parameters:
   python-version:
     type: string
-    default: "3.11"
+    default: "3.14"
+  publish-branch:
+    type: string
+    default: "main"
+  container-registry-namespace:
+    type: string
+    default: "datagouv_api-tabular"
+  docker-image-tabular:
+    type: string
+    default: "tabular-api"
+  docker-image-metrics:
+    type: string
+    default: "metric-api"
 
 jobs:
   lint:
@@ -17,11 +29,14 @@ jobs:
           command: uv sync --frozen
       - run:
           name: Lint and format code and sort imports
-          # ruff check --select I . : check linting and imports sorting without fixing (to fix, use --fix)
+          # ruff check --extend-select I . : check linting and imports sorting without fixing (to fix, use --fix)
           # ruff format --check . : check code formatting without fixing (to fix, remove --check)
           command: |
-            uv run ruff check --select I .
+            uv run ruff check --extend-select I .
             uv run ruff format --check .
+      - run:
+          name: Type check
+          command: uv run ty check
 
   tests:
     machine:
@@ -58,33 +73,77 @@ jobs:
           path: reports/python
 
   build:
-    docker:
-      - image: ghcr.io/astral-sh/uv:python<< pipeline.parameters.python-version >>-trixie
+    machine:
+      image: ubuntu-2404:current
     steps:
       - checkout
       - run:
-          name: Compute RELEASE_VERSION via setuptools_scm
+          name: Install uv and Python << pipeline.parameters.python-version >>
           command: |
-            uv pip install --system setuptools-scm
+            curl -LsSf https://astral.sh/uv/install.sh | sh
+            export PATH="$HOME/.local/bin:$PATH"
+            uv python install << pipeline.parameters.python-version >>
+            uv sync --frozen
+      - run:
+          name: Compute RELEASE_VERSION via setuptools_scm, and build wheel
+          command: |
+            export PATH="$HOME/.local/bin:$PATH"
+            git fetch --tags --force origin
             # derive from setuptools_scm or base version + build number
-            RELEASE_VERSION=$(python -m setuptools_scm)
+            RELEASE_VERSION=$(uvx --from setuptools-scm python -m setuptools_scm)
             echo "Building a wheel release with version $RELEASE_VERSION"
             echo "Build number: $CIRCLE_BUILD_NUM"
             echo "Commit hash: ${CIRCLE_SHA1:0:7}"
             echo "Git tag: $CIRCLE_TAG"
-      - run:
-          name: Build a distributable package as a wheel release
-          command: |
+            echo "RELEASE_VERSION=$RELEASE_VERSION" >> "$BASH_ENV"
             uv build --wheel
-      # Build already executed above; artifacts are in dist/
       - store_artifacts:
           path: dist
       - persist_to_workspace:
           root: .
           paths:
-            - .
+            - dist
+            - pyproject.toml
+      - run:
+          name: Set image version
+          command: echo "version=${CIRCLE_SHA1:0:7}" >> "$BASH_ENV"
+      - run:
+          name: Log in to container registry
+          command: |
+            : "${CONTAINER_REGISTRY_SERVER:?missing CONTAINER_REGISTRY_SERVER}"
+            : "${CONTAINER_REGISTRY_USERNAME:?missing CONTAINER_REGISTRY_USERNAME}"
+            : "${CONTAINER_REGISTRY_PASSWORD:?missing CONTAINER_REGISTRY_PASSWORD}"
+            echo "${CONTAINER_REGISTRY_PASSWORD}" | docker login \
+              -u "${CONTAINER_REGISTRY_USERNAME}" \
+              --password-stdin "${CONTAINER_REGISTRY_SERVER}"
+      - run:
+          name: Build and push
+          command: |
+            source "$BASH_ENV"
+            : "${CONTAINER_REGISTRY_SERVER:?missing CONTAINER_REGISTRY_SERVER}"
+            IMAGE_PREFIX="${CONTAINER_REGISTRY_SERVER}/<< pipeline.parameters.container-registry-namespace >>"
+            DOCKER_TAG_GIT="${CIRCLE_TAG:-$(git describe --tags --exact-match 2>/dev/null || true)}"
+            build_and_push() {
+              local app_module="$1"
+              local IMAGE_NAME="$2"
+              local repo="${IMAGE_PREFIX}/${IMAGE_NAME}"
+              docker build --build-arg APP_MODULE="$app_module" \
+                -t "${repo}:${version}" \
+                $([ "${CIRCLE_BRANCH:-}" = "main" ] && echo -t "${repo}:latest") \
+                ${DOCKER_TAG_GIT:+-t "${repo}:${DOCKER_TAG_GIT}"} \
+                .
+              docker push "${repo}:${version}"
+              if [ "${CIRCLE_BRANCH:-}" = "main" ]; then
+                docker push "${repo}:latest"
+              fi
+              if [ -n "$DOCKER_TAG_GIT" ]; then
+                docker push "${repo}:${DOCKER_TAG_GIT}"
+              fi
+            }
+            build_and_push api_tabular.tabular.app:app_factory "<< pipeline.parameters.docker-image-tabular >>"
+            build_and_push api_tabular.metrics.app:app_factory "<< pipeline.parameters.docker-image-metrics >>"
 
-  publish:
+  publish-pypi:
     docker:
       - image: ghcr.io/astral-sh/uv:python<< pipeline.parameters.python-version >>-trixie-slim
     steps:
@@ -93,30 +152,32 @@ jobs:
       - run:
           name: Publish on PyPI
           command: |
-            uv publish --username "${PYPI_USERNAME}" --password "${PYPI_PASSWORD}"
+            uv publish  # use UV_PUBLISH_TOKEN
 
 workflows:
   build-test-deploy:
     jobs:
+      # Tag filters must be on every job in the chain, or tag pipelines skip dependents.
       - lint:
           filters:
             tags:
-              only: /v[0-9]+(\.[0-9]+)*/
+              only: /^v.+/
       - tests:
           filters:
             tags:
-              only: /v[0-9]+(\.[0-9]+)*/
+              only: /^v.+/
       - build:
           requires:
             - lint
             - tests
           filters:
             tags:
-              only: /v[0-9]+(\.[0-9]+)*/
-      - publish:
+              only: /^v.+/
+          context: org-global
+      - publish-pypi:
           requires:
             - build
           filters:
-            tags:
-              only: /v[0-9]+(\.[0-9]+)*/
+            branches:
+              only: << pipeline.parameters.publish-branch >>
           context: org-global

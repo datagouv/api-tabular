@@ -16,14 +16,15 @@ ALTER COLUMN created_at TYPE TIMESTAMPTZ;
 
 COPY tables_index(id, parsing_table, csv_detective, resource_id, url, created_at, deleted_at, dataset_id) FROM '/tmp/tables_index.csv' DELIMITER ',' CSV HEADER;
 
-CREATE TABLE IF NOT EXISTS "csvapi".resources_exceptions (
-    id serial PRIMARY KEY,
-    resource_id UUID,
-    table_indexes JSONB,
-    comment VARCHAR
+-- same as hydra's migrations/csv/20261104_add_resources_indexes.sql
+CREATE TABLE IF NOT EXISTS "csvapi".resources_indexes (
+    resource_id UUID NOT NULL,
+    column_name VARCHAR NOT NULL,
+    index_type VARCHAR NOT NULL,
+    PRIMARY KEY (resource_id, column_name)
 );
 
-COPY resources_exceptions(id, resource_id, table_indexes, comment) FROM '/tmp/exceptions.csv' DELIMITER ',' CSV HEADER;
+COPY resources_indexes(resource_id, column_name, index_type) FROM '/tmp/indexes.csv' DELIMITER ',' CSV HEADER;
 
 
 --
@@ -1129,7 +1130,8 @@ CREATE TABLE "csvapi".a6311c164ebfb165ddc828ded (
     "nom ""propre""" integer,
     "date/de\naissance" integer,
     "[nom peu] commun]" integer,
-    "avec__des!" integer
+    "avec__des!" integer,
+    "Taux de logements vacants* (en %)" integer
 );
 
 
@@ -1168,11 +1170,11 @@ ALTER TABLE ONLY "csvapi".a6311c164ebfb165ddc828ded ALTER COLUMN __id SET DEFAUL
 -- Data for Name: a6311c164ebfb165ddc828ded; Type: TABLE DATA; Schema: csvapi; Owner: csvapi
 --
 
-COPY "csvapi".a6311c164ebfb165ddc828ded (__id, "Titre de l'œuvre", "nom.de.colonne", "%dès_àccênts?", "nom ""propre""", "date/de\naissance", "[nom peu] commun]", "avec__des!") FROM stdin;
-1	10	20	30	40	50	60	70
-2	11	21	31	41	51	61	71
-3	12	22	32	42	52	62	72
-4	13	23	33	43	53	63	73
+COPY "csvapi".a6311c164ebfb165ddc828ded (__id, "Titre de l'œuvre", "nom.de.colonne", "%dès_àccênts?", "nom ""propre""", "date/de\naissance", "[nom peu] commun]", "avec__des!", "Taux de logements vacants* (en %)") FROM stdin;
+1	10	20	30	40	50	60	70	80
+2	11	21	31	41	51	61	71	81
+3	12	22	32	42	52	62	72	82
+4	13	23	33	43	53	63	73	83
 \.
 
 
