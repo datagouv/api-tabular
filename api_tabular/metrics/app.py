@@ -89,7 +89,7 @@ async def metrics_data_csv(request):
 @routes.get(r"/health/")
 async def get_health(request):
     """Return health check status"""
-    # pinging a specific metrics table that we know always exists, managed by a DAG (https://github.com/datagouv/datagouvfr_data_pipelines/blob/main/dgv/metrics/sql/create_tables.sql)
+    # pinging a specific metrics table that we know always exists, managed by a DAG (https://github.com/datagouv/datagouv-dags/blob/main/dgv/metrics/sql/create_tables.sql)
     return await check_health(request, f"{config.PGREST_ENDPOINT}/site")
 
 
