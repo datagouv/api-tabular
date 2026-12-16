@@ -1,9 +1,13 @@
-from typing import cast
+"""Per-resource OpenAPI spec: the filters and sorts available on each column of the resource."""
+
+from collections.abc import Mapping
+from typing import NotRequired, TypedDict
 
 import yaml
 
-from tabular_api import config
-from tabular_api.core.utils import is_aggregation_allowed
+from tabular_api.config import settings
+from tabular_api.query import RANGE_COMPARATORS
+from tabular_api.resources import ColumnProfile
 
 TYPE_POSSIBILITIES = {
     "string": [
@@ -81,11 +85,22 @@ TYPE_POSSIBILITIES = {
         "groupby",
         "count",
     ],
-    # TODO: JSON needs special treatment for operators to work
+    # only null checks are advertised on nested values: the other filters compare their text
+    # rendering, whose form a client cannot guess
     "json": [
         "isnull",
         "isnotnull",
     ],
+}
+# a csv-detective type with no DuckDB counterpart of its own: a BLOB column, compared through
+# its text rendering like a string
+TYPE_POSSIBILITIES["binary"] = TYPE_POSSIBILITIES["string"]
+
+RANGE_COMPARATOR_LABELS = {
+    "less": "Less than",
+    "greater": "Greater than",
+    "strictly_less": "Strictly less than",
+    "strictly_greater": "Strictly greater than",
 }
 
 MAP_TYPES = {
@@ -95,7 +110,15 @@ MAP_TYPES = {
     "float": "number",
 }
 
-OPERATORS_DESCRIPTIONS = {
+
+class OperatorDescription(TypedDict):
+    # templates filled with the column name
+    name: str
+    description: str
+    is_aggregator: NotRequired[bool]
+
+
+OPERATORS_DESCRIPTIONS: dict[str, OperatorDescription] = {
     "exact": {
         "name": "{}__exact",
         "description": "Exact match in column: {} ({}__exact=value)",
@@ -161,8 +184,8 @@ OPERATORS_DESCRIPTIONS = {
 }
 
 
-def swagger_parameters(resource_columns: dict, resource_id: str) -> list:
-    parameters_list = [
+def swagger_parameters(resource_columns: Mapping[str, ColumnProfile]) -> list[dict]:
+    parameters_list: list[dict] = [
         {
             "name": "page",
             "in": "query",
@@ -176,7 +199,7 @@ def swagger_parameters(resource_columns: dict, resource_id: str) -> list:
             "in": "query",
             "description": "Number of results per page (page_size=value)",
             "required": False,
-            "schema": {"type": "integer", "minimum": 1, "maximum": config.PAGE_SIZE_MAX},
+            "schema": {"type": "integer", "minimum": 1, "maximum": settings.PAGE_SIZE_MAX},
             "example": 20,
         },
         {
@@ -192,101 +215,70 @@ def swagger_parameters(resource_columns: dict, resource_id: str) -> list:
         {
             "name": "or",
             "in": "query",
-            "description": "Encapsulates filters to be joined with the `OR` operator. Allows to build complex queries with nested `or(...)` and `and(...)` operators. Inner filters syntax must be `<column>.<operation>.<value>` (or `<column>.<operation>` for `is(not)null`), separated with commas.",
+            "description": (
+                "Encapsulates filters to be joined with the `OR` operator. Allows to build "
+                "complex queries with nested `or(...)` and `and(...)` operators. Inner filters "
+                "syntax must be `<column>.<operation>.<value>` (or `<column>.<operation>` for "
+                "`is(not)null`), separated with commas."
+            ),
             "required": False,
             "schema": {"type": "string"},
         },
     ]
-    # expected python types are: string, float, int, bool, date, datetime, json
-    # see cast for db here: https://github.com/datagouv/csv-detective/blob/master/csv_detective/output/dataframe.py
     for key, value in resource_columns.items():
-        for op in OPERATORS_DESCRIPTIONS:
-            if not is_aggregation_allowed(resource_id) and OPERATORS_DESCRIPTIONS[op].get(
-                "is_aggregator"
-            ):
+        possibilities = TYPE_POSSIBILITIES[value["python_type"]]
+        for op, description in OPERATORS_DESCRIPTIONS.items():
+            if op not in possibilities:
                 continue
-            if op in TYPE_POSSIBILITIES[value["python_type"]]:
-                op_name = cast(str, OPERATORS_DESCRIPTIONS[op]["name"])
-                op_description = cast(str, OPERATORS_DESCRIPTIONS[op]["description"])
-                parameters_list.extend(
-                    [
-                        {
-                            "name": op_name.format(key),
-                            "in": "query",
-                            "description": (
-                                op_description.format(
-                                    *[key for _ in range(op_description.count("{}"))]
-                                )
-                            ),
-                            "required": False,
-                            "schema": {"type": "string"},
-                        }
-                        | (
-                            # aggregators and is(not)null don't need a value
-                            {
-                                "schema": {"type": "boolean"},
-                                "allowEmptyValue": True,
-                            }
-                            if (
-                                op in ["isnull", "isnotnull"]
-                                or OPERATORS_DESCRIPTIONS[op].get("is_aggregator")
-                            )
-                            else {}
-                        ),
-                    ]
+            op_name = description["name"]
+            op_description = description["description"]
+            parameters_list.append(
+                {
+                    "name": op_name.format(key),
+                    "in": "query",
+                    "description": op_description.format(
+                        *[key for _ in range(op_description.count("{}"))]
+                    ),
+                    "required": False,
+                    "schema": {"type": "string"},
+                }
+                | (
+                    # aggregators and is(not)null don't need a value
+                    {"schema": {"type": "boolean"}, "allowEmptyValue": True}
+                    if op in ("isnull", "isnotnull") or description.get("is_aggregator")
+                    else {}
                 )
-        if "sort" in TYPE_POSSIBILITIES[value["python_type"]]:
-            parameters_list.extend(
-                [
-                    {
-                        "name": f"{key}__sort",
-                        "in": "query",
-                        "description": (
-                            f"Sort ascending or descending on column: {key} "
-                            f"({key}__sort=asc or {key}__sort=desc)"
-                        ),
-                        "required": False,
-                        "schema": {"type": "string"},
-                    },
-                ]
             )
-        if "compare" in TYPE_POSSIBILITIES[value["python_type"]]:
-            parameters_list.extend(
-                [
-                    {
-                        "name": f"{key}__less",
-                        "in": "query",
-                        "description": f"Less than in column: {key} ({key}__less=value)",
-                        "required": False,
-                        "schema": {"type": "string"},
-                    },
-                    {
-                        "name": f"{key}__greater",
-                        "in": "query",
-                        "description": f"Greater than in column: {key} ({key}__greater=value)",
-                        "required": False,
-                        "schema": {"type": "string"},
-                    },
-                    {
-                        "name": f"{key}__strictly_less",
-                        "in": "query",
-                        "description": f"Strictly less than in column: {key} ({key}__strictly_less=value)",
-                        "required": False,
-                        "schema": {"type": "string"},
-                    },
-                    {
-                        "name": f"{key}__strictly_greater",
-                        "in": "query",
-                        "description": f"Strictly greater than in column: {key} ({key}__strictly_greater=value)",
-                        "required": False,
-                        "schema": {"type": "string"},
-                    },
-                ]
+        if "sort" in possibilities:
+            parameters_list.append(
+                {
+                    "name": f"{key}__sort",
+                    "in": "query",
+                    "description": (
+                        f"Sort ascending or descending on column: {key} "
+                        f"({key}__sort=asc or {key}__sort=desc)"
+                    ),
+                    "required": False,
+                    "schema": {"type": "string"},
+                }
             )
+        if "compare" in possibilities:
+            for suffix in RANGE_COMPARATORS:
+                # indexed, not .get(): a comparator added without a label fails the swagger tests
+                label = RANGE_COMPARATOR_LABELS[suffix]
+                parameters_list.append(
+                    {
+                        "name": f"{key}__{suffix}",
+                        "in": "query",
+                        "description": f"{label} in column: {key} ({key}__{suffix}=value)",
+                        "required": False,
+                        "schema": {"type": "string"},
+                    }
+                )
     return parameters_list
 
 
-def swagger_component(resource_columns: dict) -> dict:
+def swagger_component(resource_columns: Mapping[str, ColumnProfile]) -> dict:
     resource_prop_dict = {}
     for key, value in resource_columns.items():
         type = MAP_TYPES.get(value["python_type"], "string")
@@ -305,11 +297,16 @@ def swagger_component(resource_columns: dict) -> dict:
                                 "type": "string",
                             },
                             "next": {
-                                "description": "Pagination link to the next page of the resource data, null on the last page",
+                                "description": (
+                                    "Pagination link to the next page of the resource data, "
+                                    "null on the last page"
+                                ),
                                 "type": "string",
                             },
                             "prev": {
-                                "description": "Pagination link to the previous page of the resource data",
+                                "description": (
+                                    "Pagination link to the previous page of the resource data"
+                                ),
                                 "type": "string",
                             },
                         },
@@ -333,14 +330,16 @@ def swagger_component(resource_columns: dict) -> dict:
     return component_dict
 
 
-def build_swagger_file(resource_columns: dict, rid: str) -> str:
-    parameters_list = swagger_parameters(resource_columns, rid)
+def build_swagger_file(resource_columns: Mapping[str, ColumnProfile], rid: str) -> str:
+    parameters_list = swagger_parameters(resource_columns)
     component_dict = swagger_component(resource_columns)
     swagger_dict = {
         "openapi": "3.0.3",
         "info": {
             "title": "Tabular API",
-            "description": "Retrieve data for a specified resource with optional filtering and sorting.",
+            "description": (
+                "Retrieve data for a specified resource with optional filtering and sorting."
+            ),
             "version": "1.0.0",
         },
         "tags": [
@@ -352,7 +351,9 @@ def build_swagger_file(resource_columns: dict, rid: str) -> str:
         "paths": {
             f"/api/resources/{rid}/data/": {
                 "get": {
-                    "description": "Returns resource data based on ID as JSON, each row is a dictionnary.",
+                    "description": (
+                        "Returns resource data based on ID as JSON, each row is a dictionnary."
+                    ),
                     "summary": "Get resource data from its ID",
                     "operationId": "getResourceDataFromId",
                     "responses": {
