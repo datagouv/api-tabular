@@ -4,9 +4,9 @@ from datetime import date
 import duckdb
 import pytest
 
-from api_tabular.engine import fetch
-from api_tabular.query import MAX_GROUP_DEPTH, build_query
-from api_tabular.resources import Resource
+from tabular_api.engine import fetch
+from tabular_api.query import MAX_GROUP_DEPTH, build_query
+from tabular_api.resources import Resource
 
 from .conftest import RESOURCE_ID, TOTAL_LINES
 
@@ -63,7 +63,7 @@ def ids(table: Table, query_string: list[str], **kwargs) -> list[int]:
 @pytest.fixture
 def source(duckdb_connection, parquet_dir, monkeypatch) -> Table:
     """The test resource, exposed exactly like the API does (`__id` included)."""
-    monkeypatch.setattr("api_tabular.resources.settings.PARQUET_BASE_URL", parquet_dir)
+    monkeypatch.setattr("tabular_api.resources.settings.PARQUET_BASE_URL", parquet_dir)
     resource = Resource(resource_id=RESOURCE_ID, created_at=None, total_lines=TOTAL_LINES)
     duckdb_connection.execute(f"CREATE VIEW source AS SELECT * FROM {resource.source_sql}")
     return Table(duckdb_connection, "source")

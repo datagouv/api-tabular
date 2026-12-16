@@ -22,17 +22,17 @@ from starlette.datastructures import MutableHeaders
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from api_tabular import __version__
-from api_tabular.config import settings
-from api_tabular.engine import QueryResult, engine
-from api_tabular.errors import (
+from tabular_api import __version__
+from tabular_api.config import settings
+from tabular_api.engine import QueryResult, engine
+from tabular_api.errors import (
     QueryException,
     handle_exception,
     invalid_query_string,
     safe_message,
 )
-from api_tabular.query import PAGINATION_ARGUMENTS, ParsedQuery, Statement, build_query
-from api_tabular.resources import (
+from tabular_api.query import PAGINATION_ARGUMENTS, ParsedQuery, Statement, build_query
+from tabular_api.resources import (
     Resource,
     build_profile,
     is_storage_failure,
@@ -40,15 +40,15 @@ from api_tabular.resources import (
     read_error,
     resource_cache,
 )
-from api_tabular.serialization import jsonable, rows_to_json
-from api_tabular.streaming import (
+from tabular_api.serialization import jsonable, rows_to_json
+from tabular_api.streaming import (
     ClosingStreamingResponse,
     check_output_size,
     start_stream,
     stream_csv,
     stream_json,
 )
-from api_tabular.swagger import build_swagger_file
+from tabular_api.swagger import build_swagger_file
 
 SWAGGER_FILE = Path(__file__).resolve().parent.parent / "tabular_swagger.yaml"
 OPENAPI_DOCUMENT = yaml.safe_load(SWAGGER_FILE.read_text(encoding="utf-8"))
@@ -418,4 +418,4 @@ app = CORSHeadersMiddleware(api)
 
 
 if __name__ == "__main__":
-    uvicorn.run("api_tabular.main:app", host="0.0.0.0", port=8005)
+    uvicorn.run("tabular_api.main:app", host="0.0.0.0", port=8005)

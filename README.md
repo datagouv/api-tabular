@@ -2,7 +2,7 @@
 
 # Tabular API
 
-[![CircleCI](https://circleci.com/gh/datagouv/api-tabular.svg?style=svg)](https://app.circleci.com/pipelines/github/datagouv/api-tabular)
+[![CircleCI](https://circleci.com/gh/datagouv/tabular-api.svg?style=svg)](https://app.circleci.com/pipelines/github/datagouv/tabular-api)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 An API service that provides RESTful access to CSV or tabular data converted by [Hydra](https://github.com/datagouv/hydra). Hydra converts each tabular resource to a `<resource_id>.parquet` file in object storage; this service reads those files directly with an embedded [DuckDB](https://duckdb.org/), and offers HTTP querying capabilities, pagination, and data streaming on top of them.
@@ -43,7 +43,7 @@ curl "http://localhost:8005/api/resources/$RID/data/?page_size=5"
 
 ```shell
 uv sync
-uv run uvicorn api_tabular.main:app --port 8005 --reload
+uv run uvicorn tabular_api.main:app --port 8005 --reload
 ```
 
 Configuration comes from environment variables or a `.env` file, see [.env.example](.env.example) and the [⚙️ Configuration](#️-configuration) section; the defaults point at the public OVH bucket. Another storage only needs `PARQUET_BASE_URL`, an HTTP(S) prefix readable without credentials.
@@ -396,7 +396,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🆘 Support
 
-- **Issues**: [GitHub Issues](https://github.com/datagouv/api-tabular/issues)
+- **Issues**: [GitHub Issues](https://github.com/datagouv/tabular-api/issues)
 - **Discussion**: Use the discussion section at the end of the [production API page](https://www.data.gouv.fr/dataservices/api-tabulaire-data-gouv-fr-beta/)
 - **Contact Form**: [Support form](https://support.data.gouv.fr/)
 

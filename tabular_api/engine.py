@@ -8,8 +8,8 @@ from typing import Any, TypeVar
 
 import duckdb
 
-from api_tabular.config import settings
-from api_tabular.errors import query_timeout, server_busy
+from tabular_api.config import settings
+from tabular_api.errors import query_timeout, server_busy
 
 T = TypeVar("T")
 

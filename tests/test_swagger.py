@@ -1,8 +1,8 @@
 import pytest
 
-from api_tabular.query import PYTHON_TYPES, python_type
-from api_tabular.resources import ColumnProfile
-from api_tabular.swagger import TYPE_POSSIBILITIES, swagger_parameters
+from tabular_api.query import PYTHON_TYPES, python_type
+from tabular_api.resources import ColumnProfile
+from tabular_api.swagger import TYPE_POSSIBILITIES, swagger_parameters
 
 GLOBAL_PARAMETERS = {"page", "page_size", "columns", "or"}
 COMPARE = {"less", "greater", "strictly_less", "strictly_greater"}

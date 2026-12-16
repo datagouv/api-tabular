@@ -8,7 +8,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from api_tabular.config import settings
+from tabular_api.config import settings
 
 from .conftest import SLOW_QUERY, ParquetFilesHandler, serve
 

@@ -5,9 +5,9 @@ from typing import NotRequired, TypedDict
 
 import yaml
 
-from api_tabular.config import settings
-from api_tabular.query import RANGE_COMPARATORS
-from api_tabular.resources import ColumnProfile
+from tabular_api.config import settings
+from tabular_api.query import RANGE_COMPARATORS
+from tabular_api.resources import ColumnProfile
 
 TYPE_POSSIBILITIES = {
     "string": [

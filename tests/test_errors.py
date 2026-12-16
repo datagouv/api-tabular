@@ -1,5 +1,5 @@
-from api_tabular.config import settings
-from api_tabular.errors import safe_message
+from tabular_api.config import settings
+from tabular_api.errors import safe_message
 
 
 def test_safe_message_drops_the_quoted_sql():

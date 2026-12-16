@@ -1,6 +1,6 @@
 import sentry_sdk
 
-from api_tabular.config import settings
+from tabular_api.config import settings
 
 
 class QueryException(Exception):

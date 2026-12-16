@@ -3,9 +3,9 @@ import time
 
 import pytest
 
-from api_tabular.config import settings
-from api_tabular.errors import QueryException
-from api_tabular.resources import Resource, ResourceCache
+from tabular_api.config import settings
+from tabular_api.errors import QueryException
+from tabular_api.resources import Resource, ResourceCache
 
 SLOW_RESOURCE_ID = "aaaaaaaa-0000-0000-0000-000000000001"
 FAST_RESOURCE_ID = "aaaaaaaa-0000-0000-0000-000000000002"
