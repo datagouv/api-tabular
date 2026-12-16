@@ -4,7 +4,7 @@ import pytest
 import pytest_asyncio
 from aiohttp.test_utils import TestClient, TestServer
 
-from api_tabular.metrics.app import app_factory
+from tabular_api.metrics.app import app_factory
 
 pytestmark = pytest.mark.asyncio
 

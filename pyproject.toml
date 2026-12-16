@@ -34,7 +34,7 @@ lint = { extend-select = ["I"], ignore = ["F401"] } # ["I"] is to also sort impo
 line-length = 100
 
 [tool.setuptools.packages.find]
-include = ["api_tabular*"]
+include = ["tabular_api*"]
 
 [tool.setuptools_scm]
 version_scheme = "guess-next-dev"

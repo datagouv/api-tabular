@@ -6,15 +6,15 @@ import yaml
 from aiohttp import ClientSession, web
 from aiohttp_swagger import setup_swagger
 
-from api_tabular import config
-from api_tabular.core.cors import setup_cors
-from api_tabular.core.health import check_health
-from api_tabular.core.sentry import get_sentry_kwargs
-from api_tabular.core.swagger import build_swagger_file
-from api_tabular.core.url import build_link_with_page, url_for
-from api_tabular.core.utils import parse_pagination
-from api_tabular.core.version import get_app_version
-from api_tabular.tabular.utils import (
+from tabular_api import config
+from tabular_api.core.cors import setup_cors
+from tabular_api.core.health import check_health
+from tabular_api.core.sentry import get_sentry_kwargs
+from tabular_api.core.swagger import build_swagger_file
+from tabular_api.core.url import build_link_with_page, url_for
+from tabular_api.core.utils import parse_pagination
+from tabular_api.core.version import get_app_version
+from tabular_api.tabular.utils import (
     get_indexes,
     get_resource,
     get_resource_data,
@@ -180,7 +180,7 @@ async def app_factory():
 
 
 def run():
-    port = int(os.environ.get("CSVAPI_APP_PORT", "8005"))
+    port = int(os.environ.get("TABULAR_API_APP_PORT", "8005"))
     web.run_app(app_factory(), port=port)
 
 

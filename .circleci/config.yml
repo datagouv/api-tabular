@@ -51,7 +51,7 @@ jobs:
           name: Wait for PostgreSQL to be ready
           command: |
             # Wait for PostgreSQL to be ready to accept connections
-            timeout 60 bash -c 'until docker compose exec -T postgres-test pg_isready -U csvapi; do sleep 2; done'
+            timeout 60 bash -c 'until docker compose exec -T postgres-test pg_isready -U tabular_api; do sleep 2; done'
       - run:
           name: Wait for PostgREST to be ready
           command: |
@@ -140,8 +140,8 @@ jobs:
                 docker push "${repo}:${DOCKER_TAG_GIT}"
               fi
             }
-            build_and_push api_tabular.tabular.app:app_factory "<< pipeline.parameters.docker-image-tabular >>"
-            build_and_push api_tabular.metrics.app:app_factory "<< pipeline.parameters.docker-image-metrics >>"
+            build_and_push tabular_api.tabular.app:app_factory "<< pipeline.parameters.docker-image-tabular >>"
+            build_and_push tabular_api.metrics.app:app_factory "<< pipeline.parameters.docker-image-metrics >>"
 
   publish-pypi:
     docker:

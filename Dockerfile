@@ -2,7 +2,7 @@ FROM astral/uv:python3.14-trixie-slim
 
 # Which Gunicorn app to run
 # Overridden at build time by the CI so we can use one Dockerfile for both Tabular API and Metrics API
-ARG APP_MODULE=api_tabular.tabular.app:app_factory
+ARG APP_MODULE=tabular_api.tabular.app:app_factory
 
 # install needed apt packages
 RUN apt-get update -y && \

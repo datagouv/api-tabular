@@ -1,11 +1,11 @@
 from aiohttp import ClientSession, web
 from aiohttp.web_request import Request
 
-from api_tabular import config
-from api_tabular.core.data import stream_data
-from api_tabular.core.error import QueryException, handle_exception
-from api_tabular.core.query import build_sql_query_string
-from api_tabular.core.utils import process_total
+from tabular_api import config
+from tabular_api.core.data import stream_data
+from tabular_api.core.error import QueryException, handle_exception
+from tabular_api.core.query import build_sql_query_string
+from tabular_api.core.utils import process_total
 
 
 async def get_resource(session: ClientSession, resource_id: str, columns: list) -> dict:
