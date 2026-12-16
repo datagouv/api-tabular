@@ -46,21 +46,21 @@ The production API is deployed on data.gouv.fr infrastructure at [`https://tabul
    PostgREST is available at http://localhost:8080. Then start the API proxy on the host:
    ```shell
    uv sync
-   uv run adev runserver -p8005 api_tabular/tabular/app.py    # Tabular API (dev server)
-   uv run adev runserver -p8006 api_tabular/metrics/app.py   # Metrics API (dev server)
+   uv run adev runserver -p8005 tabular_api/tabular/app.py    # Tabular API (dev server)
+   uv run adev runserver -p8006 tabular_api/metrics/app.py   # Metrics API (dev server)
    ```
 
    **Note:** For production (on the host), use gunicorn with aiohttp worker:
    ```shell
    # Tabular API (port 8005)
-   uv run gunicorn api_tabular.tabular.app:app_factory \
+   uv run gunicorn tabular_api.tabular.app:app_factory \
      --bind 0.0.0.0:8005 \
      --worker-class aiohttp.GunicornWebWorker \
      --workers 4 \
      --access-logfile -
 
    # Metrics API (port 8006)
-   uv run gunicorn api_tabular.metrics.app:app_factory \
+   uv run gunicorn tabular_api.metrics.app:app_factory \
      --bind 0.0.0.0:8006 \
      --worker-class aiohttp.GunicornWebWorker \
      --workers 4 \
@@ -111,21 +111,21 @@ To use the API with a real database served by [Hydra](https://github.com/datagou
 4. **Start the API services:**
    ```shell
    uv sync
-   uv run adev runserver -p8005 api_tabular/tabular/app.py     # Dev server
-   uv run adev runserver -p8006 api_tabular/metrics/app.py     # Dev server
+   uv run adev runserver -p8005 tabular_api/tabular/app.py     # Dev server
+   uv run adev runserver -p8006 tabular_api/metrics/app.py     # Dev server
    ```
 
    **Note:** For production, use gunicorn with aiohttp worker:
    ```shell
    # Tabular API (port 8005)
-   uv run gunicorn api_tabular.tabular.app:app_factory \
+   uv run gunicorn tabular_api.tabular.app:app_factory \
      --bind 0.0.0.0:8005 \
      --worker-class aiohttp.GunicornWebWorker \
      --workers 4 \
      --access-logfile -
 
    # Metrics API (port 8006)
-   uv run gunicorn api_tabular.metrics.app:app_factory \
+   uv run gunicorn tabular_api.metrics.app:app_factory \
      --bind 0.0.0.0:8006 \
      --worker-class aiohttp.GunicornWebWorker \
      --workers 4 \
@@ -482,7 +482,7 @@ curl http://localhost:8006/health/
 
 ## ⚙️ Configuration
 
-Configuration is handled through TOML files and environment variables. The default configuration is in `api_tabular/config_default.toml`.
+Configuration is handled through TOML files and environment variables. The default configuration is in `tabular_api/config_default.toml`.
 
 ### Key Configuration Options
 

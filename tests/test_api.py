@@ -4,7 +4,7 @@ from io import StringIO
 
 import pytest
 
-from api_tabular import config
+from tabular_api import config
 
 from .conftest import (
     AGG_ALLOWED_INDEXED_RESOURCE_ID,
@@ -449,7 +449,7 @@ async def test_aggregation_exceptions(client):
 )
 async def test_api_csv_export(client, mocker, tables_index_rows, _resource_id, batch_size):
     if batch_size is not None:
-        mocker.patch("api_tabular.config.BATCH_SIZE", batch_size)
+        mocker.patch("tabular_api.config.BATCH_SIZE", batch_size)
     detection = json.loads(tables_index_rows[_resource_id]["csv_detective"])
     res = await client.get(f"/api/resources/{_resource_id}/data/csv/")
     if batch_size is not None:
@@ -477,7 +477,7 @@ async def test_api_csv_export(client, mocker, tables_index_rows, _resource_id, b
 )
 async def test_api_json_export(client, mocker, tables_index_rows, _resource_id, batch_size):
     if batch_size is not None:
-        mocker.patch("api_tabular.config.BATCH_SIZE", batch_size)
+        mocker.patch("tabular_api.config.BATCH_SIZE", batch_size)
     detection = json.loads(tables_index_rows[_resource_id]["csv_detective"])
     res = await client.get(f"/api/resources/{_resource_id}/data/json/")
     if batch_size is not None:

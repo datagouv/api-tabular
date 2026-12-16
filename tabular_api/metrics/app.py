@@ -6,16 +6,16 @@ import yaml
 from aiohttp import ClientSession, web
 from aiohttp_swagger import setup_swagger
 
-from api_tabular import config
-from api_tabular.core.cors import setup_cors
-from api_tabular.core.data import stream_data
-from api_tabular.core.error import QueryException, handle_exception
-from api_tabular.core.health import check_health
-from api_tabular.core.query import build_sql_query_string
-from api_tabular.core.sentry import get_sentry_kwargs
-from api_tabular.core.url import build_link_with_page
-from api_tabular.core.utils import parse_pagination, process_total
-from api_tabular.core.version import get_app_version
+from tabular_api import config
+from tabular_api.core.cors import setup_cors
+from tabular_api.core.data import stream_data
+from tabular_api.core.error import QueryException, handle_exception
+from tabular_api.core.health import check_health
+from tabular_api.core.query import build_sql_query_string
+from tabular_api.core.sentry import get_sentry_kwargs
+from tabular_api.core.url import build_link_with_page
+from tabular_api.core.utils import parse_pagination, process_total
+from tabular_api.core.version import get_app_version
 
 routes = web.RouteTableDef()
 

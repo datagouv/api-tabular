@@ -3,8 +3,8 @@ import pytest_asyncio
 from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
 
-from api_tabular.core import cors as cors_module
-from api_tabular.metrics.app import app_factory as metrics_app_factory
+from tabular_api.core import cors as cors_module
+from tabular_api.metrics.app import app_factory as metrics_app_factory
 
 from .conftest import RESOURCE_ID, UNKNOWN_RESOURCE_ID
 
@@ -100,7 +100,7 @@ async def test_cors_headers_on_404_unknown_route(client):
 
 async def test_cors_headers_on_unhandled_500(client, mocker):
     mocker.patch(
-        "api_tabular.tabular.app.get_resource",
+        "tabular_api.tabular.app.get_resource",
         side_effect=RuntimeError("unexpected failure"),
     )
     res = await client.get(f"/api/resources/{RESOURCE_ID}/data/", headers=ORIGIN)

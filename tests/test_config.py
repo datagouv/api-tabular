@@ -3,7 +3,7 @@ import tomllib
 import unittest.mock as mock
 from pathlib import Path
 
-from api_tabular import Configurator
+from tabular_api import Configurator
 
 builtin_open = open
 
@@ -24,7 +24,7 @@ def test_default_config():
 
     # Make sure all config keys are defined
     assert config.configuration is not None
-    with open(Path(__file__).parent.parent / "api_tabular/config_default.toml", "rb") as f:
+    with open(Path(__file__).parent.parent / "tabular_api/config_default.toml", "rb") as f:
         assert config.configuration.keys() == tomllib.load(f).keys()
 
 

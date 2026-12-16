@@ -8,8 +8,8 @@ import pytest
 import pytest_asyncio
 from aiohttp.test_utils import TestClient, TestServer
 
-from api_tabular import config
-from api_tabular.tabular.app import app_factory
+from tabular_api import config
+from tabular_api.tabular.app import app_factory
 
 RESOURCE_ID = "aaaaaaaa-1111-bbbb-2222-cccccccccccc"
 UNKNOWN_RESOURCE_ID = "aaaaaaaa-1111-bbbb-2222-cccccccccccA"

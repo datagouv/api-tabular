@@ -140,8 +140,8 @@ jobs:
                 docker push "${repo}:${DOCKER_TAG_GIT}"
               fi
             }
-            build_and_push api_tabular.tabular.app:app_factory "<< pipeline.parameters.docker-image-tabular >>"
-            build_and_push api_tabular.metrics.app:app_factory "<< pipeline.parameters.docker-image-metrics >>"
+            build_and_push tabular_api.tabular.app:app_factory "<< pipeline.parameters.docker-image-tabular >>"
+            build_and_push tabular_api.metrics.app:app_factory "<< pipeline.parameters.docker-image-metrics >>"
 
   publish-pypi:
     docker:

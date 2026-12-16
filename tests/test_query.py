@@ -1,6 +1,6 @@
 import pytest
 
-from api_tabular.core.query import build_sql_query_string
+from tabular_api.core.query import build_sql_query_string
 
 from .conftest import RESOURCE_ID
 
@@ -301,7 +301,7 @@ def test_query_build_multiple_with_unknown():
 )
 def test_query_aggregators(allow_aggregation, mocker):
     if allow_aggregation:
-        mocker.patch("api_tabular.config.ALLOW_AGGREGATION_EXCEPTIONS", [RESOURCE_ID])
+        mocker.patch("tabular_api.config.ALLOW_AGGREGATION_EXCEPTIONS", [RESOURCE_ID])
     query_str = [
         "column_name__groupby",
         "column_name__min",

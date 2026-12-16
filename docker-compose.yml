@@ -54,7 +54,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        APP_MODULE: api_tabular.tabular.app:app_factory
+        APP_MODULE: tabular_api.tabular.app:app_factory
     ports:
       - "8005:8005"
     environment:
@@ -70,7 +70,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        APP_MODULE: api_tabular.metrics.app:app_factory
+        APP_MODULE: tabular_api.metrics.app:app_factory
     ports:
       - "8006:8005"
     environment:
