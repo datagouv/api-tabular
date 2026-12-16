@@ -51,7 +51,7 @@ jobs:
           name: Wait for PostgreSQL to be ready
           command: |
             # Wait for PostgreSQL to be ready to accept connections
-            timeout 60 bash -c 'until docker compose exec -T postgres-test pg_isready -U csvapi; do sleep 2; done'
+            timeout 60 bash -c 'until docker compose exec -T postgres-test pg_isready -U tabular_api; do sleep 2; done'
       - run:
           name: Wait for PostgREST to be ready
           command: |

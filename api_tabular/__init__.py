@@ -19,7 +19,7 @@ class Configurator:
             configuration = tomllib.load(f)
 
         # override with local settings
-        local_settings = os.environ.get("CSVAPI_SETTINGS", Path.cwd() / "config.toml")
+        local_settings = os.environ.get("TABULAR_API_SETTINGS", Path.cwd() / "config.toml")
         if Path(local_settings).exists():
             with open(local_settings, "rb") as f:
                 configuration.update(tomllib.load(f))

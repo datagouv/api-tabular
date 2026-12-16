@@ -134,7 +134,7 @@ To use the API with a real database served by [Hydra](https://github.com/datagou
 
 5. **Use real resource IDs** from your Hydra database instead of the test IDs.
 
-**Note:** Make sure your Hydra CSV database is accessible and the database schema matches the expected structure. The test database uses the `csvapi` schema, while real Hydra databases typically use the `public` schema.
+**Note:** Make sure your Hydra CSV database is accessible and the database schema matches the expected structure. The test database uses the `tabular_api` schema, while real Hydra databases typically use the `public` schema.
 
 
 ## 📚 API Documentation
@@ -515,11 +515,13 @@ like for example:
 
 ### Custom Configuration File
 
-Create a `config.toml` file in the project root or set the `CSVAPI_SETTINGS` environment variable:
+Create a `config.toml` file in the project root or set the `TABULAR_API_SETTINGS` environment variable:
 
 ```shell
-export CSVAPI_SETTINGS="/path/to/your/config.toml"
+export TABULAR_API_SETTINGS="/path/to/your/config.toml"
 ```
+
+The app port can be set with `TABULAR_API_APP_PORT` (default: `8005` for the tabular API, `8006` for the metrics API).
 
 ## 🧪 Testing
 

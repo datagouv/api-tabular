@@ -180,7 +180,7 @@ async def app_factory():
 
 
 def run():
-    port = int(os.environ.get("CSVAPI_APP_PORT", "8005"))
+    port = int(os.environ.get("TABULAR_API_APP_PORT", "8005"))
     web.run_app(app_factory(), port=port)
 
 

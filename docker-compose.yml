@@ -21,11 +21,11 @@ services:
     image: "postgrest/postgrest:v14.0"
     environment:
       # connect to hydra database-csv
-      - PGRST_DB_URI=postgres://csvapi:csvapi@postgres-test:5432/csvapi
+      - PGRST_DB_URI=postgres://tabular_api:tabular_api@postgres-test:5432/tabular_api
       - p=http://127.0.0.1:8080
       - PGRST_SERVER_PORT=8080
-      - PGRST_DB_ANON_ROLE=csvapi
-      - PGRST_DB_SCHEMA=csvapi
+      - PGRST_DB_ANON_ROLE=tabular_api
+      - PGRST_DB_SCHEMA=tabular_api
       - PGRST_DB_AGGREGATES_ENABLED=true
     ports:
       - 8080:8080
@@ -42,9 +42,9 @@ services:
       - ./db/tables_index.csv:/tmp/tables_index.csv
       - ./db/indexes.csv:/tmp/indexes.csv
     environment:
-      - POSTGRES_DB=csvapi
-      - POSTGRES_USER=csvapi
-      - POSTGRES_PASSWORD=csvapi
+      - POSTGRES_DB=tabular_api
+      - POSTGRES_USER=tabular_api
+      - POSTGRES_PASSWORD=tabular_api
     profiles:
       - test
 

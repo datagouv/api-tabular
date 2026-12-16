@@ -1,6 +1,6 @@
-CREATE SCHEMA csvapi;
+CREATE SCHEMA tabular_api;
 
-CREATE TABLE IF NOT EXISTS "csvapi".tables_index (
+CREATE TABLE IF NOT EXISTS "tabular_api".tables_index (
     id serial PRIMARY KEY,
     parsing_table VARCHAR,
     csv_detective JSONB,
@@ -17,7 +17,7 @@ ALTER COLUMN created_at TYPE TIMESTAMPTZ;
 COPY tables_index(id, parsing_table, csv_detective, resource_id, url, created_at, deleted_at, dataset_id) FROM '/tmp/tables_index.csv' DELIMITER ',' CSV HEADER;
 
 -- same as hydra's migrations/csv/20261104_add_resources_indexes.sql
-CREATE TABLE IF NOT EXISTS "csvapi".resources_indexes (
+CREATE TABLE IF NOT EXISTS "tabular_api".resources_indexes (
     resource_id UUID NOT NULL,
     column_name VARCHAR NOT NULL,
     index_type VARCHAR NOT NULL,
@@ -50,10 +50,10 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: eb7a008177131590c2f1a2ca0; Type: TABLE; Schema: csvapi; Owner: csvapi
+-- Name: eb7a008177131590c2f1a2ca0; Type: TABLE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE TABLE "csvapi".eb7a008177131590c2f1a2ca0 (
+CREATE TABLE "tabular_api".eb7a008177131590c2f1a2ca0 (
     __id integer NOT NULL,
     id character varying,
     score float,
@@ -64,13 +64,13 @@ CREATE TABLE "csvapi".eb7a008177131590c2f1a2ca0 (
 );
 
 
-ALTER TABLE "csvapi".eb7a008177131590c2f1a2ca0 OWNER TO "csvapi";
+ALTER TABLE "tabular_api".eb7a008177131590c2f1a2ca0 OWNER TO "tabular_api";
 
 --
--- Name: eb7a008177131590c2f1a2ca0___id_seq; Type: SEQUENCE; Schema: csvapi; Owner: csvapi
+-- Name: eb7a008177131590c2f1a2ca0___id_seq; Type: SEQUENCE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE SEQUENCE "csvapi".eb7a008177131590c2f1a2ca0___id_seq
+CREATE SEQUENCE "tabular_api".eb7a008177131590c2f1a2ca0___id_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -79,27 +79,27 @@ CREATE SEQUENCE "csvapi".eb7a008177131590c2f1a2ca0___id_seq
     CACHE 1;
 
 
-ALTER TABLE "csvapi".eb7a008177131590c2f1a2ca0___id_seq OWNER TO "csvapi";
+ALTER TABLE "tabular_api".eb7a008177131590c2f1a2ca0___id_seq OWNER TO "tabular_api";
 
 --
--- Name: eb7a008177131590c2f1a2ca0___id_seq; Type: SEQUENCE OWNED BY; Schema: csvapi; Owner: csvapi
+-- Name: eb7a008177131590c2f1a2ca0___id_seq; Type: SEQUENCE OWNED BY; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER SEQUENCE "csvapi".eb7a008177131590c2f1a2ca0___id_seq OWNED BY "csvapi".eb7a008177131590c2f1a2ca0.__id;
-
-
---
--- Name: eb7a008177131590c2f1a2ca0 __id; Type: DEFAULT; Schema: csvapi; Owner: csvapi
---
-
-ALTER TABLE ONLY "csvapi".eb7a008177131590c2f1a2ca0 ALTER COLUMN __id SET DEFAULT nextval('"csvapi".eb7a008177131590c2f1a2ca0___id_seq'::regclass);
+ALTER SEQUENCE "tabular_api".eb7a008177131590c2f1a2ca0___id_seq OWNED BY "tabular_api".eb7a008177131590c2f1a2ca0.__id;
 
 
 --
--- Data for Name: eb7a008177131590c2f1a2ca0; Type: TABLE DATA; Schema: csvapi; Owner: csvapi
+-- Name: eb7a008177131590c2f1a2ca0 __id; Type: DEFAULT; Schema: tabular_api; Owner: tabular_api
 --
 
-COPY "csvapi".eb7a008177131590c2f1a2ca0 (__id, id, score, decompte, is_true, birth, liste) FROM stdin;
+ALTER TABLE ONLY "tabular_api".eb7a008177131590c2f1a2ca0 ALTER COLUMN __id SET DEFAULT nextval('"tabular_api".eb7a008177131590c2f1a2ca0___id_seq'::regclass);
+
+
+--
+-- Data for Name: eb7a008177131590c2f1a2ca0; Type: TABLE DATA; Schema: tabular_api; Owner: tabular_api
+--
+
+COPY "tabular_api".eb7a008177131590c2f1a2ca0 (__id, id, score, decompte, is_true, birth, liste) FROM stdin;
 1	8c7a6452-9295-4db2-b692-34104574fded	0.708	90	False	1949-07-16	[0]
 2	e5b8864b-d1d0-4452-8d83-517d31da7ff2	0.852	75	True	1958-02-18	[0]
 3	7cb17d7f-a12f-40cb-97d1-49b17491e609	0.302	71	True	1927-09-15	[0, 1]
@@ -1104,25 +1104,25 @@ COPY "csvapi".eb7a008177131590c2f1a2ca0 (__id, id, score, decompte, is_true, bir
 
 
 --
--- Name: eb7a008177131590c2f1a2ca0___id_seq; Type: SEQUENCE SET; Schema: csvapi; Owner: csvapi
+-- Name: eb7a008177131590c2f1a2ca0___id_seq; Type: SEQUENCE SET; Schema: tabular_api; Owner: tabular_api
 --
 
-SELECT pg_catalog.setval('"csvapi".eb7a008177131590c2f1a2ca0___id_seq', 21777, true);
+SELECT pg_catalog.setval('"tabular_api".eb7a008177131590c2f1a2ca0___id_seq', 21777, true);
 
 
 --
--- Name: eb7a008177131590c2f1a2ca0 eb7a008177131590c2f1a2ca0_pkey; Type: CONSTRAINT; Schema: csvapi; Owner: csvapi
+-- Name: eb7a008177131590c2f1a2ca0 eb7a008177131590c2f1a2ca0_pkey; Type: CONSTRAINT; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER TABLE ONLY "csvapi".eb7a008177131590c2f1a2ca0
+ALTER TABLE ONLY "tabular_api".eb7a008177131590c2f1a2ca0
     ADD CONSTRAINT eb7a008177131590c2f1a2ca0_pkey PRIMARY KEY (__id);
 
 
 --
--- Name: a6311c164ebfb165ddc828ded; Type: TABLE; Schema: csvapi; Owner: csvapi
+-- Name: a6311c164ebfb165ddc828ded; Type: TABLE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE TABLE "csvapi".a6311c164ebfb165ddc828ded (
+CREATE TABLE "tabular_api".a6311c164ebfb165ddc828ded (
     __id integer NOT NULL,
     "Titre de l'œuvre" integer,
     "nom.de.colonne" integer,
@@ -1135,13 +1135,13 @@ CREATE TABLE "csvapi".a6311c164ebfb165ddc828ded (
 );
 
 
-ALTER TABLE "csvapi".a6311c164ebfb165ddc828ded OWNER TO "csvapi";
+ALTER TABLE "tabular_api".a6311c164ebfb165ddc828ded OWNER TO "tabular_api";
 
 --
--- Name: a6311c164ebfb165ddc828ded___id_seq; Type: SEQUENCE; Schema: csvapi; Owner: csvapi
+-- Name: a6311c164ebfb165ddc828ded___id_seq; Type: SEQUENCE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE SEQUENCE "csvapi".a6311c164ebfb165ddc828ded___id_seq
+CREATE SEQUENCE "tabular_api".a6311c164ebfb165ddc828ded___id_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -1150,27 +1150,27 @@ CREATE SEQUENCE "csvapi".a6311c164ebfb165ddc828ded___id_seq
     CACHE 1;
 
 
-ALTER TABLE "csvapi".a6311c164ebfb165ddc828ded___id_seq OWNER TO "csvapi";
+ALTER TABLE "tabular_api".a6311c164ebfb165ddc828ded___id_seq OWNER TO "tabular_api";
 
 --
--- Name: a6311c164ebfb165ddc828ded___id_seq; Type: SEQUENCE OWNED BY; Schema: csvapi; Owner: csvapi
+-- Name: a6311c164ebfb165ddc828ded___id_seq; Type: SEQUENCE OWNED BY; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER SEQUENCE "csvapi".a6311c164ebfb165ddc828ded___id_seq OWNED BY "csvapi".a6311c164ebfb165ddc828ded.__id;
-
-
---
--- Name: a6311c164ebfb165ddc828ded __id; Type: DEFAULT; Schema: csvapi; Owner: csvapi
---
-
-ALTER TABLE ONLY "csvapi".a6311c164ebfb165ddc828ded ALTER COLUMN __id SET DEFAULT nextval('"csvapi".a6311c164ebfb165ddc828ded___id_seq'::regclass);
+ALTER SEQUENCE "tabular_api".a6311c164ebfb165ddc828ded___id_seq OWNED BY "tabular_api".a6311c164ebfb165ddc828ded.__id;
 
 
 --
--- Data for Name: a6311c164ebfb165ddc828ded; Type: TABLE DATA; Schema: csvapi; Owner: csvapi
+-- Name: a6311c164ebfb165ddc828ded __id; Type: DEFAULT; Schema: tabular_api; Owner: tabular_api
 --
 
-COPY "csvapi".a6311c164ebfb165ddc828ded (__id, "Titre de l'œuvre", "nom.de.colonne", "%dès_àccênts?", "nom ""propre""", "date/de\naissance", "[nom peu] commun]", "avec__des!", "Taux de logements vacants* (en %)") FROM stdin;
+ALTER TABLE ONLY "tabular_api".a6311c164ebfb165ddc828ded ALTER COLUMN __id SET DEFAULT nextval('"tabular_api".a6311c164ebfb165ddc828ded___id_seq'::regclass);
+
+
+--
+-- Data for Name: a6311c164ebfb165ddc828ded; Type: TABLE DATA; Schema: tabular_api; Owner: tabular_api
+--
+
+COPY "tabular_api".a6311c164ebfb165ddc828ded (__id, "Titre de l'œuvre", "nom.de.colonne", "%dès_àccênts?", "nom ""propre""", "date/de\naissance", "[nom peu] commun]", "avec__des!", "Taux de logements vacants* (en %)") FROM stdin;
 1	10	20	30	40	50	60	70	80
 2	11	21	31	41	51	61	71	81
 3	12	22	32	42	52	62	72	82
@@ -1179,25 +1179,25 @@ COPY "csvapi".a6311c164ebfb165ddc828ded (__id, "Titre de l'œuvre", "nom.de.colo
 
 
 --
--- Name: a6311c164ebfb165ddc828ded___id_seq; Type: SEQUENCE SET; Schema: csvapi; Owner: csvapi
+-- Name: a6311c164ebfb165ddc828ded___id_seq; Type: SEQUENCE SET; Schema: tabular_api; Owner: tabular_api
 --
 
-SELECT pg_catalog.setval('"csvapi".a6311c164ebfb165ddc828ded___id_seq', 21777, true);
+SELECT pg_catalog.setval('"tabular_api".a6311c164ebfb165ddc828ded___id_seq', 21777, true);
 
 
 --
--- Name: a6311c164ebfb165ddc828ded a6311c164ebfb165ddc828ded_pkey; Type: CONSTRAINT; Schema: csvapi; Owner: csvapi
+-- Name: a6311c164ebfb165ddc828ded a6311c164ebfb165ddc828ded_pkey; Type: CONSTRAINT; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER TABLE ONLY "csvapi".a6311c164ebfb165ddc828ded
+ALTER TABLE ONLY "tabular_api".a6311c164ebfb165ddc828ded
     ADD CONSTRAINT a6311c164ebfb165ddc828ded_pkey PRIMARY KEY (__id);
 
 
 --
--- Name: s34fff81a3a7292c64a77e5cz; Type: TABLE; Schema: csvapi; Owner: csvapi
+-- Name: s34fff81a3a7292c64a77e5cz; Type: TABLE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE TABLE "csvapi".s34fff81a3a7292c64a77e5cz (
+CREATE TABLE "tabular_api".s34fff81a3a7292c64a77e5cz (
     __id integer NOT NULL,
     id character varying,
     score float,
@@ -1208,13 +1208,13 @@ CREATE TABLE "csvapi".s34fff81a3a7292c64a77e5cz (
 );
 
 
-ALTER TABLE "csvapi".s34fff81a3a7292c64a77e5cz OWNER TO "csvapi";
+ALTER TABLE "tabular_api".s34fff81a3a7292c64a77e5cz OWNER TO "tabular_api";
 
 --
--- Name: s34fff81a3a7292c64a77e5cz___id_seq; Type: SEQUENCE; Schema: csvapi; Owner: csvapi
+-- Name: s34fff81a3a7292c64a77e5cz___id_seq; Type: SEQUENCE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE SEQUENCE "csvapi".s34fff81a3a7292c64a77e5cz___id_seq
+CREATE SEQUENCE "tabular_api".s34fff81a3a7292c64a77e5cz___id_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -1223,27 +1223,27 @@ CREATE SEQUENCE "csvapi".s34fff81a3a7292c64a77e5cz___id_seq
     CACHE 1;
 
 
-ALTER TABLE "csvapi".s34fff81a3a7292c64a77e5cz___id_seq OWNER TO "csvapi";
+ALTER TABLE "tabular_api".s34fff81a3a7292c64a77e5cz___id_seq OWNER TO "tabular_api";
 
 --
--- Name: s34fff81a3a7292c64a77e5cz___id_seq; Type: SEQUENCE OWNED BY; Schema: csvapi; Owner: csvapi
+-- Name: s34fff81a3a7292c64a77e5cz___id_seq; Type: SEQUENCE OWNED BY; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER SEQUENCE "csvapi".s34fff81a3a7292c64a77e5cz___id_seq OWNED BY "csvapi".s34fff81a3a7292c64a77e5cz.__id;
-
-
---
--- Name: s34fff81a3a7292c64a77e5cz __id; Type: DEFAULT; Schema: csvapi; Owner: csvapi
---
-
-ALTER TABLE ONLY "csvapi".s34fff81a3a7292c64a77e5cz ALTER COLUMN __id SET DEFAULT nextval('"csvapi".s34fff81a3a7292c64a77e5cz___id_seq'::regclass);
+ALTER SEQUENCE "tabular_api".s34fff81a3a7292c64a77e5cz___id_seq OWNED BY "tabular_api".s34fff81a3a7292c64a77e5cz.__id;
 
 
 --
--- Data for Name: s34fff81a3a7292c64a77e5cz; Type: TABLE DATA; Schema: csvapi; Owner: csvapi
+-- Name: s34fff81a3a7292c64a77e5cz __id; Type: DEFAULT; Schema: tabular_api; Owner: tabular_api
 --
 
-COPY "csvapi".s34fff81a3a7292c64a77e5cz (__id, id, score, decompte, is_true, birth, liste) FROM stdin;
+ALTER TABLE ONLY "tabular_api".s34fff81a3a7292c64a77e5cz ALTER COLUMN __id SET DEFAULT nextval('"tabular_api".s34fff81a3a7292c64a77e5cz___id_seq'::regclass);
+
+
+--
+-- Data for Name: s34fff81a3a7292c64a77e5cz; Type: TABLE DATA; Schema: tabular_api; Owner: tabular_api
+--
+
+COPY "tabular_api".s34fff81a3a7292c64a77e5cz (__id, id, score, decompte, is_true, birth, liste) FROM stdin;
 1	8c7a6452-9295-4db2-b692-34104574fded	0.708	90	False	1949-07-16	[0]
 2	e5b8864b-d1d0-4452-8d83-517d31da7ff2	0.852	75	True	1958-02-18	[0]
 3	7cb17d7f-a12f-40cb-97d1-49b17491e609	0.302	71	True	1927-09-15	[0, 1]
@@ -1258,25 +1258,25 @@ COPY "csvapi".s34fff81a3a7292c64a77e5cz (__id, id, score, decompte, is_true, bir
 
 
 --
--- Name: s34fff81a3a7292c64a77e5cz___id_seq; Type: SEQUENCE SET; Schema: csvapi; Owner: csvapi
+-- Name: s34fff81a3a7292c64a77e5cz___id_seq; Type: SEQUENCE SET; Schema: tabular_api; Owner: tabular_api
 --
 
-SELECT pg_catalog.setval('"csvapi".s34fff81a3a7292c64a77e5cz___id_seq', 21777, true);
+SELECT pg_catalog.setval('"tabular_api".s34fff81a3a7292c64a77e5cz___id_seq', 21777, true);
 
 
 --
--- Name: s34fff81a3a7292c64a77e5cz s34fff81a3a7292c64a77e5cz_pkey; Type: CONSTRAINT; Schema: csvapi; Owner: csvapi
+-- Name: s34fff81a3a7292c64a77e5cz s34fff81a3a7292c64a77e5cz_pkey; Type: CONSTRAINT; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER TABLE ONLY "csvapi".s34fff81a3a7292c64a77e5cz
+ALTER TABLE ONLY "tabular_api".s34fff81a3a7292c64a77e5cz
     ADD CONSTRAINT s34fff81a3a7292c64a77e5cz_pkey PRIMARY KEY (__id);
 
 
 --
--- Name: aa2zoa2zfb243p45azj33ap1o; Type: TABLE; Schema: csvapi; Owner: csvapi
+-- Name: aa2zoa2zfb243p45azj33ap1o; Type: TABLE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE TABLE "csvapi".aa2zoa2zfb243p45azj33ap1o (
+CREATE TABLE "tabular_api".aa2zoa2zfb243p45azj33ap1o (
     __id integer NOT NULL,
     id character varying,
     score float,
@@ -1287,13 +1287,13 @@ CREATE TABLE "csvapi".aa2zoa2zfb243p45azj33ap1o (
 );
 
 
-ALTER TABLE "csvapi".aa2zoa2zfb243p45azj33ap1o OWNER TO "csvapi";
+ALTER TABLE "tabular_api".aa2zoa2zfb243p45azj33ap1o OWNER TO "tabular_api";
 
 --
--- Name: aa2zoa2zfb243p45azj33ap1o___id_seq; Type: SEQUENCE; Schema: csvapi; Owner: csvapi
+-- Name: aa2zoa2zfb243p45azj33ap1o___id_seq; Type: SEQUENCE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE SEQUENCE "csvapi".aa2zoa2zfb243p45azj33ap1o___id_seq
+CREATE SEQUENCE "tabular_api".aa2zoa2zfb243p45azj33ap1o___id_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -1302,27 +1302,27 @@ CREATE SEQUENCE "csvapi".aa2zoa2zfb243p45azj33ap1o___id_seq
     CACHE 1;
 
 
-ALTER TABLE "csvapi".aa2zoa2zfb243p45azj33ap1o___id_seq OWNER TO "csvapi";
+ALTER TABLE "tabular_api".aa2zoa2zfb243p45azj33ap1o___id_seq OWNER TO "tabular_api";
 
 --
--- Name: aa2zoa2zfb243p45azj33ap1o___id_seq; Type: SEQUENCE OWNED BY; Schema: csvapi; Owner: csvapi
+-- Name: aa2zoa2zfb243p45azj33ap1o___id_seq; Type: SEQUENCE OWNED BY; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER SEQUENCE "csvapi".aa2zoa2zfb243p45azj33ap1o___id_seq OWNED BY "csvapi".aa2zoa2zfb243p45azj33ap1o.__id;
-
-
---
--- Name: aa2zoa2zfb243p45azj33ap1o __id; Type: DEFAULT; Schema: csvapi; Owner: csvapi
---
-
-ALTER TABLE ONLY "csvapi".aa2zoa2zfb243p45azj33ap1o ALTER COLUMN __id SET DEFAULT nextval('"csvapi".aa2zoa2zfb243p45azj33ap1o___id_seq'::regclass);
+ALTER SEQUENCE "tabular_api".aa2zoa2zfb243p45azj33ap1o___id_seq OWNED BY "tabular_api".aa2zoa2zfb243p45azj33ap1o.__id;
 
 
 --
--- Data for Name: aa2zoa2zfb243p45azj33ap1o; Type: TABLE DATA; Schema: csvapi; Owner: csvapi
+-- Name: aa2zoa2zfb243p45azj33ap1o __id; Type: DEFAULT; Schema: tabular_api; Owner: tabular_api
 --
 
-COPY "csvapi".aa2zoa2zfb243p45azj33ap1o (__id, id, score, decompte, is_true, birth, liste) FROM stdin;
+ALTER TABLE ONLY "tabular_api".aa2zoa2zfb243p45azj33ap1o ALTER COLUMN __id SET DEFAULT nextval('"tabular_api".aa2zoa2zfb243p45azj33ap1o___id_seq'::regclass);
+
+
+--
+-- Data for Name: aa2zoa2zfb243p45azj33ap1o; Type: TABLE DATA; Schema: tabular_api; Owner: tabular_api
+--
+
+COPY "tabular_api".aa2zoa2zfb243p45azj33ap1o (__id, id, score, decompte, is_true, birth, liste) FROM stdin;
 1	79cf55ae-7bc0-4a8e-97c9-82adf04610b6	0.701	34	False	1987-05-22	[0]
 2	e84713cd-b7dc-4b4b-9328-2abacc6d22a2	0.379	93	False	1978-05-24	[0, 1, 2]
 3	10f222d2-798e-4a48-a9fd-d25d8620c5b0	0.64	52	False	1920-04-04	[0, 1, 2]
@@ -1337,25 +1337,25 @@ COPY "csvapi".aa2zoa2zfb243p45azj33ap1o (__id, id, score, decompte, is_true, bir
 
 
 --
--- Name: aa2zoa2zfb243p45azj33ap1o___id_seq; Type: SEQUENCE SET; Schema: csvapi; Owner: csvapi
+-- Name: aa2zoa2zfb243p45azj33ap1o___id_seq; Type: SEQUENCE SET; Schema: tabular_api; Owner: tabular_api
 --
 
-SELECT pg_catalog.setval('"csvapi".aa2zoa2zfb243p45azj33ap1o___id_seq', 21777, true);
+SELECT pg_catalog.setval('"tabular_api".aa2zoa2zfb243p45azj33ap1o___id_seq', 21777, true);
 
 
 --
--- Name: aa2zoa2zfb243p45azj33ap1o aa2zoa2zfb243p45azj33ap1o_pkey; Type: CONSTRAINT; Schema: csvapi; Owner: csvapi
+-- Name: aa2zoa2zfb243p45azj33ap1o aa2zoa2zfb243p45azj33ap1o_pkey; Type: CONSTRAINT; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER TABLE ONLY "csvapi".aa2zoa2zfb243p45azj33ap1o
+ALTER TABLE ONLY "tabular_api".aa2zoa2zfb243p45azj33ap1o
     ADD CONSTRAINT aa2zoa2zfb243p45azj33ap1o_pkey PRIMARY KEY (__id);
 
 
 --
--- Name: p34zej8pnq446k2ejfz2m3dqz; Type: TABLE; Schema: csvapi; Owner: csvapi
+-- Name: p34zej8pnq446k2ejfz2m3dqz; Type: TABLE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE TABLE "csvapi".p34zej8pnq446k2ejfz2m3dqz (
+CREATE TABLE "tabular_api".p34zej8pnq446k2ejfz2m3dqz (
     __id integer NOT NULL,
     id character varying,
     score float,
@@ -1366,13 +1366,13 @@ CREATE TABLE "csvapi".p34zej8pnq446k2ejfz2m3dqz (
 );
 
 
-ALTER TABLE "csvapi".p34zej8pnq446k2ejfz2m3dqz OWNER TO "csvapi";
+ALTER TABLE "tabular_api".p34zej8pnq446k2ejfz2m3dqz OWNER TO "tabular_api";
 
 --
--- Name: p34zej8pnq446k2ejfz2m3dqz___id_seq; Type: SEQUENCE; Schema: csvapi; Owner: csvapi
+-- Name: p34zej8pnq446k2ejfz2m3dqz___id_seq; Type: SEQUENCE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE SEQUENCE "csvapi".p34zej8pnq446k2ejfz2m3dqz___id_seq
+CREATE SEQUENCE "tabular_api".p34zej8pnq446k2ejfz2m3dqz___id_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -1381,27 +1381,27 @@ CREATE SEQUENCE "csvapi".p34zej8pnq446k2ejfz2m3dqz___id_seq
     CACHE 1;
 
 
-ALTER TABLE "csvapi".p34zej8pnq446k2ejfz2m3dqz___id_seq OWNER TO "csvapi";
+ALTER TABLE "tabular_api".p34zej8pnq446k2ejfz2m3dqz___id_seq OWNER TO "tabular_api";
 
 --
--- Name: p34zej8pnq446k2ejfz2m3dqz___id_seq; Type: SEQUENCE OWNED BY; Schema: csvapi; Owner: csvapi
+-- Name: p34zej8pnq446k2ejfz2m3dqz___id_seq; Type: SEQUENCE OWNED BY; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER SEQUENCE "csvapi".p34zej8pnq446k2ejfz2m3dqz___id_seq OWNED BY "csvapi".p34zej8pnq446k2ejfz2m3dqz.__id;
-
-
---
--- Name: p34zej8pnq446k2ejfz2m3dqz __id; Type: DEFAULT; Schema: csvapi; Owner: csvapi
---
-
-ALTER TABLE ONLY "csvapi".p34zej8pnq446k2ejfz2m3dqz ALTER COLUMN __id SET DEFAULT nextval('"csvapi".p34zej8pnq446k2ejfz2m3dqz___id_seq'::regclass);
+ALTER SEQUENCE "tabular_api".p34zej8pnq446k2ejfz2m3dqz___id_seq OWNED BY "tabular_api".p34zej8pnq446k2ejfz2m3dqz.__id;
 
 
 --
--- Data for Name: p34zej8pnq446k2ejfz2m3dqz; Type: TABLE DATA; Schema: csvapi; Owner: csvapi
+-- Name: p34zej8pnq446k2ejfz2m3dqz __id; Type: DEFAULT; Schema: tabular_api; Owner: tabular_api
 --
 
-COPY "csvapi".p34zej8pnq446k2ejfz2m3dqz (__id, id, score, decompte, is_true, birth, liste) FROM stdin;
+ALTER TABLE ONLY "tabular_api".p34zej8pnq446k2ejfz2m3dqz ALTER COLUMN __id SET DEFAULT nextval('"tabular_api".p34zej8pnq446k2ejfz2m3dqz___id_seq'::regclass);
+
+
+--
+-- Data for Name: p34zej8pnq446k2ejfz2m3dqz; Type: TABLE DATA; Schema: tabular_api; Owner: tabular_api
+--
+
+COPY "tabular_api".p34zej8pnq446k2ejfz2m3dqz (__id, id, score, decompte, is_true, birth, liste) FROM stdin;
 1	79cf55ae-7bc0-4a8e-97c9-82adf04610b6	0.701	34	False	1987-05-22	[0]
 2	e84713cd-b7dc-4b4b-9328-2abacc6d22a2	0.379	93	False	1978-05-24	[0, 1, 2]
 3	10f222d2-798e-4a48-a9fd-d25d8620c5b0	0.64	52	False	1920-04-04	[0, 1, 2]
@@ -1416,25 +1416,25 @@ COPY "csvapi".p34zej8pnq446k2ejfz2m3dqz (__id, id, score, decompte, is_true, bir
 
 
 --
--- Name: p34zej8pnq446k2ejfz2m3dqz___id_seq; Type: SEQUENCE SET; Schema: csvapi; Owner: csvapi
+-- Name: p34zej8pnq446k2ejfz2m3dqz___id_seq; Type: SEQUENCE SET; Schema: tabular_api; Owner: tabular_api
 --
 
-SELECT pg_catalog.setval('"csvapi".p34zej8pnq446k2ejfz2m3dqz___id_seq', 21777, true);
+SELECT pg_catalog.setval('"tabular_api".p34zej8pnq446k2ejfz2m3dqz___id_seq', 21777, true);
 
 
 --
--- Name: p34zej8pnq446k2ejfz2m3dqz p34zej8pnq446k2ejfz2m3dqz_pkey; Type: CONSTRAINT; Schema: csvapi; Owner: csvapi
+-- Name: p34zej8pnq446k2ejfz2m3dqz p34zej8pnq446k2ejfz2m3dqz_pkey; Type: CONSTRAINT; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER TABLE ONLY "csvapi".p34zej8pnq446k2ejfz2m3dqz
+ALTER TABLE ONLY "tabular_api".p34zej8pnq446k2ejfz2m3dqz
     ADD CONSTRAINT p34zej8pnq446k2ejfz2m3dqz_pkey PRIMARY KEY (__id);
 
 
 --
--- Name: i97jza75dn7sh55kzn9yz6uzn; Type: TABLE; Schema: csvapi; Owner: csvapi
+-- Name: i97jza75dn7sh55kzn9yz6uzn; Type: TABLE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE TABLE "csvapi".i97jza75dn7sh55kzn9yz6uzn (
+CREATE TABLE "tabular_api".i97jza75dn7sh55kzn9yz6uzn (
     __id integer NOT NULL,
     id character varying,
     score float,
@@ -1445,13 +1445,13 @@ CREATE TABLE "csvapi".i97jza75dn7sh55kzn9yz6uzn (
 );
 
 
-ALTER TABLE "csvapi".i97jza75dn7sh55kzn9yz6uzn OWNER TO "csvapi";
+ALTER TABLE "tabular_api".i97jza75dn7sh55kzn9yz6uzn OWNER TO "tabular_api";
 
 --
--- Name: i97jza75dn7sh55kzn9yz6uzn___id_seq; Type: SEQUENCE; Schema: csvapi; Owner: csvapi
+-- Name: i97jza75dn7sh55kzn9yz6uzn___id_seq; Type: SEQUENCE; Schema: tabular_api; Owner: tabular_api
 --
 
-CREATE SEQUENCE "csvapi".i97jza75dn7sh55kzn9yz6uzn___id_seq
+CREATE SEQUENCE "tabular_api".i97jza75dn7sh55kzn9yz6uzn___id_seq
     AS integer
     START WITH 1
     INCREMENT BY 1
@@ -1460,27 +1460,27 @@ CREATE SEQUENCE "csvapi".i97jza75dn7sh55kzn9yz6uzn___id_seq
     CACHE 1;
 
 
-ALTER TABLE "csvapi".i97jza75dn7sh55kzn9yz6uzn___id_seq OWNER TO "csvapi";
+ALTER TABLE "tabular_api".i97jza75dn7sh55kzn9yz6uzn___id_seq OWNER TO "tabular_api";
 
 --
--- Name: i97jza75dn7sh55kzn9yz6uzn___id_seq; Type: SEQUENCE OWNED BY; Schema: csvapi; Owner: csvapi
+-- Name: i97jza75dn7sh55kzn9yz6uzn___id_seq; Type: SEQUENCE OWNED BY; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER SEQUENCE "csvapi".i97jza75dn7sh55kzn9yz6uzn___id_seq OWNED BY "csvapi".i97jza75dn7sh55kzn9yz6uzn.__id;
-
-
---
--- Name: i97jza75dn7sh55kzn9yz6uzn __id; Type: DEFAULT; Schema: csvapi; Owner: csvapi
---
-
-ALTER TABLE ONLY "csvapi".i97jza75dn7sh55kzn9yz6uzn ALTER COLUMN __id SET DEFAULT nextval('"csvapi".i97jza75dn7sh55kzn9yz6uzn___id_seq'::regclass);
+ALTER SEQUENCE "tabular_api".i97jza75dn7sh55kzn9yz6uzn___id_seq OWNED BY "tabular_api".i97jza75dn7sh55kzn9yz6uzn.__id;
 
 
 --
--- Data for Name: i97jza75dn7sh55kzn9yz6uzn; Type: TABLE DATA; Schema: csvapi; Owner: csvapi
+-- Name: i97jza75dn7sh55kzn9yz6uzn __id; Type: DEFAULT; Schema: tabular_api; Owner: tabular_api
 --
 
-COPY "csvapi".i97jza75dn7sh55kzn9yz6uzn (__id, id, score, decompte, is_true, birth, liste) FROM stdin;
+ALTER TABLE ONLY "tabular_api".i97jza75dn7sh55kzn9yz6uzn ALTER COLUMN __id SET DEFAULT nextval('"tabular_api".i97jza75dn7sh55kzn9yz6uzn___id_seq'::regclass);
+
+
+--
+-- Data for Name: i97jza75dn7sh55kzn9yz6uzn; Type: TABLE DATA; Schema: tabular_api; Owner: tabular_api
+--
+
+COPY "tabular_api".i97jza75dn7sh55kzn9yz6uzn (__id, id, score, decompte, is_true, birth, liste) FROM stdin;
 1	\N	0.701	34	False	\N	[0]
 2	e84713cd-b7dc-4b4b-9328-2abacc6d22a2	0.379	93	False	1978-05-24	[0, 1, 2]
 3	10f222d2-798e-4a48-a9fd-d25d8620c5b0	0.64	\N	False	1920-04-04	\N
@@ -1495,17 +1495,17 @@ COPY "csvapi".i97jza75dn7sh55kzn9yz6uzn (__id, id, score, decompte, is_true, bir
 
 
 --
--- Name: i97jza75dn7sh55kzn9yz6uzn___id_seq; Type: SEQUENCE SET; Schema: csvapi; Owner: csvapi
+-- Name: i97jza75dn7sh55kzn9yz6uzn___id_seq; Type: SEQUENCE SET; Schema: tabular_api; Owner: tabular_api
 --
 
-SELECT pg_catalog.setval('"csvapi".i97jza75dn7sh55kzn9yz6uzn___id_seq', 21777, true);
+SELECT pg_catalog.setval('"tabular_api".i97jza75dn7sh55kzn9yz6uzn___id_seq', 21777, true);
 
 
 --
--- Name: i97jza75dn7sh55kzn9yz6uzn i97jza75dn7sh55kzn9yz6uzn_pkey; Type: CONSTRAINT; Schema: csvapi; Owner: csvapi
+-- Name: i97jza75dn7sh55kzn9yz6uzn i97jza75dn7sh55kzn9yz6uzn_pkey; Type: CONSTRAINT; Schema: tabular_api; Owner: tabular_api
 --
 
-ALTER TABLE ONLY "csvapi".i97jza75dn7sh55kzn9yz6uzn
+ALTER TABLE ONLY "tabular_api".i97jza75dn7sh55kzn9yz6uzn
     ADD CONSTRAINT i97jza75dn7sh55kzn9yz6uzn_pkey PRIMARY KEY (__id);
 
 
