@@ -2,7 +2,7 @@
 
 # Tabular API
 
-[![CircleCI](https://circleci.com/gh/datagouv/api-tabular.svg?style=svg)](https://app.circleci.com/pipelines/github/datagouv/api-tabular)
+[![CircleCI](https://circleci.com/gh/datagouv/tabular-api.svg?style=svg)](https://app.circleci.com/pipelines/github/datagouv/tabular-api)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 An API service that provides RESTful access to CSV or tabular data converted by [Hydra](https://github.com/datagouv/hydra). This service provides a REST API to access PostgreSQL database tables containing CSV data, offering HTTP querying capabilities, pagination, and data streaming for CSV or tabular resources.
@@ -630,7 +630,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🆘 Support
 
-- **Issues**: [GitHub Issues](https://github.com/datagouv/api-tabular/issues)
+- **Issues**: [GitHub Issues](https://github.com/datagouv/tabular-api/issues)
 - **Discussion**: Use the discussion section at the end of the [production API page](https://www.data.gouv.fr/dataservices/api-tabulaire-data-gouv-fr-beta/)
 - **Contact Form**: [Support form](https://support.data.gouv.fr/)
 
