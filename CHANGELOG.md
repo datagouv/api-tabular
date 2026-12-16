@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.4 (2026-12-11)
+
+- docs: fix renamed repo URL ([#135](https://github.com/datagouv/api-tabular/pull/135))
+- feat: exact next link for aggregation queries ([#129](https://github.com/datagouv/api-tabular/pull/129))
+- feat: read indexes from resources_indexes in /profile/ ([#126](https://github.com/datagouv/api-tabular/pull/126))
+- feat: stop restricting aggregations and swagger to indexed columns ([#127](https://github.com/datagouv/api-tabular/pull/127))
+
+
 ## 0.4.3 (2026-11-12)
 
 - fix: validate pagination params and reject page_size=0 ([#128](https://github.com/datagouv/api-tabular/pull/128))
