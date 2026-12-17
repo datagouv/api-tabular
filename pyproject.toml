@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tabular-api"
 dynamic = ["version"]
-description = "API for CSV and tabular data converted by Hydra"
+description = "REST API to query tabular data (CSV, XLSX…) from data.gouv.fr"
 authors = [
     {name = "data.gouv.fr", email = "opendatateam@data.gouv.fr"},
 ]
