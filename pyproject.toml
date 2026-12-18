@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel", "setuptools_scm"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "udata-hydra-csvapi"
+name = "tabular-api"
 dynamic = ["version"]
-description = "API for CSV converted by udata-hydra"
+description = "REST API to query tabular data (CSV, XLSX…) from data.gouv.fr"
 authors = [
     {name = "data.gouv.fr", email = "opendatateam@data.gouv.fr"},
 ]
